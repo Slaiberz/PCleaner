@@ -656,6 +656,7 @@ const APP_VERSION = "1.0.0";
 const LOGO_URL = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjA3YTllIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiNiMDJhNTgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0ZTBjMjYiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9ImdsIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9Ii4yMiIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvbGluZWFyR3JhZGllbnQ+CjxmaWx0ZXIgaWQ9InNoIiB4PSItMjAlIiB5PSItMjAlIiB3aWR0aD0iMTQwJSIgaGVpZ2h0PSIxNDAlIj48ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iNiIgc3RkRGV2aWF0aW9uPSI4IiBmbG9vZC1jb2xvcj0iIzJhMDYxMiIgZmxvb2Qtb3BhY2l0eT0iLjI4Ii8+PC9maWx0ZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTE2IiBmaWxsPSJ1cmwoI2JnKSIvPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTE2IiBmaWxsPSJ1cmwoI2dsKSIvPgo8Y2lyY2xlIGN4PSIyNjIiIGN5PSIyNjIiIHI9IjE0MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjI4IiBzdHJva2Utd2lkdGg9IjU0Ii8+CjxnIGZpbHRlcj0idXJsKCNzaCkiPjxwYXRoIGQ9Ik00MDMuNSAyNzQuNCBBMTQyIDE0MiAwIDEgMSAyNzQuNCAxMjAuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjU0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTM3MSAxMDcgUTM3MSAxNzEgNDM1IDE3MSBRMzcxIDE3MSAzNzEgMjM1IFEzNzEgMTcxIDMwNyAxNzEgUTM3MSAxNzEgMzcxIDEwN1oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNDMzIDk3IFE0MzMgMTEzIDQ0OSAxMTMgUTQzMyAxMTMgNDMzIDEyOSBRNDMzIDExMyA0MTcgMTEzIFE0MzMgMTEzIDQzMyA5N1oiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii44NSIvPjwvZz48L3N2Zz4=";
 const REPO_URL = "https://github.com/Slaiberz/PCleaner";
 const FEEDBACK_MAIL = "pcleaner.exe@gmail.com";
+const DONATE_URL = "https://ko-fi.com/pcleaner";
 // ---------------------------------------------------------------- Hilfen
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1570,6 +1571,7 @@ VIEWS.settings = async () => {
   <div class="card" style="margin-top:14px"><div style="display:flex;align-items:center;gap:14px"><img src="${LOGO_URL}" alt="" style="width:52px;height:52px;border-radius:14px"><div><b style="font-size:17px">PCleaner</b><div class="muted small"><span>Version</span> <span class="notr">${APP_VERSION}</span> · <span>Kostenlos & werbefrei</span></div></div></div>
     <div class="set"><div class="txt"><b>Fehler gefunden oder eine Idee?</b><span>Schreib es uns – jeder Vorschlag hilft, die App besser zu machen.</span></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm" href="${REPO_URL}/issues/new/choose" target="_blank" rel="noopener">💡 <span>Vorschlag oder Fehler melden</span></a><a class="btn sm ghost" href="mailto:${FEEDBACK_MAIL}?subject=PCleaner%20Feedback">✉️ <span class="notr">${FEEDBACK_MAIL}</span></a></div></div>
+    <div class="set"><div class="txt"><b>PCleaner unterstützen</b><span>Die App bleibt kostenlos und ohne Werbung. Wenn sie dir geholfen hat, kannst du mir einen Kaffee spendieren – ganz freiwillig.</span></div><a class="btn sm" href="${DONATE_URL}" target="_blank" rel="noopener">☕ <span>Unterstützen</span></a></div>
     <div class="set"><div class="txt"><b>Downloads & Updates</b><span>Neue Versionen gibt es auf GitHub.</span></div><a class="btn sm ghost" href="${REPO_URL}" target="_blank" rel="noopener">GitHub ↗</a></div>
   </div>
   <div class="note info">Deine Einstellungen und der Verlauf liegen nur auf deinem PC (Ordner %LOCALAPPDATA%\\PCleaner).</div>`;
@@ -1615,6 +1617,9 @@ async function runMove(path, drive) {
 // Die App ist auf Deutsch geschrieben. Für andere Sprachen werden die Texte beim Anzeigen ersetzt.
 // Jede Zeile: [Deutsch, Englisch, Russisch, Spanisch, Französisch]. {0}, {1} … sind Platzhalter.
 const I18N_ROWS = [
+["PCleaner unterstützen","Support PCleaner","Поддержать PCleaner","Apoyar PCleaner","Soutenir PCleaner"],
+["Die App bleibt kostenlos und ohne Werbung. Wenn sie dir geholfen hat, kannst du mir einen Kaffee spendieren – ganz freiwillig.","The app stays free and without ads. If it helped you, you can buy me a coffee – completely optional.","Приложение остаётся бесплатным и без рекламы. Если оно тебе помогло, можешь угостить меня кофе – по желанию.","La app sigue siendo gratis y sin anuncios. Si te ha ayudado, puedes invitarme a un café, totalmente opcional.","L’appli reste gratuite et sans pub. Si elle t’a aidé, tu peux m’offrir un café – sans obligation."],
+["Unterstützen","Support","Поддержать","Apoyar","Soutenir"],
 ["Version","Version","Версия","Versión","Version"],
 ["Kostenlos & werbefrei","Free & no ads","Бесплатно и без рекламы","Gratis y sin anuncios","Gratuit & sans pub"],
 ["Fehler gefunden oder eine Idee?","Found a bug or have an idea?","Нашёл ошибку или есть идея?","¿Encontraste un error o tienes una idea?","Un bug ou une idée ?"],

@@ -64,6 +64,10 @@ English, German, Russian, Spanish and French. You pick one on the first start an
 
 If something doesn't work or you have an idea, [open an issue](https://github.com/Slaiberz/PCleaner/issues/new/choose) or email me at **pcleaner.exe@gmail.com**. German is fine too.
 
+## Support
+
+PCleaner is free and will stay free, without ads. If it saved you some space and you want to say thanks, you can [buy me a coffee on Ko-fi](https://ko-fi.com/pcleaner). Totally optional – a star on GitHub or telling a friend helps too.
+
 ## License
 
 PCleaner is free to use, and the code is public so you can see what it does. It is **not** open source: please don't copy, re-upload, modify and publish, or sell it. Details in the [LICENSE](LICENSE).
