@@ -2,7 +2,7 @@
 
 👉 Download **`PCleaner.exe`** below and double-click it. No installation needed.
 
-> Windows shows "Windows protected your PC"? Click **More info → Run anyway**. This happens with every new app that isn't signed with a paid certificate – the full source code is in this repository.
+> Windows shows "Windows protected your PC"? Click **More info → Run anyway**. Windows shows this for new apps that aren't signed with a paid certificate. The source code is in this repository if you want to check what the app does.
 
 **Requirements:** Windows 10 or 11 (64-bit)
 
@@ -15,6 +15,6 @@
 - Junk & cache, leftovers, large & old files, duplicates, similar images
 - Automatic protection of everything Windows, programs and games need
 - Recycle Bin by default + history with one-click restore
-- 5 languages, light & dark mode, glass design
+- 5 languages, light & dark mode
 
 Found a bug or have an idea? [Open an issue](https://github.com/Slaiberz/PCleaner/issues/new/choose) or write to pcleaner.app@gmail.com

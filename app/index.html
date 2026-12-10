@@ -1567,10 +1567,10 @@ VIEWS.settings = async () => {
     <div class="set"><div class="txt"><b>Welche Laufwerke sollen beim Start vorausgewählt sein?</b><span>Nichts angehakt = alle.</span></div></div>
     ${cb("scanDrives", drives.map(x => x.name), Object.fromEntries(drives.map(x => [x.name, x.name.replace("\\", "") + " " + (x.label || "Lokaler Datenträger")])))}
   </div>
-  <div class="card" style="margin-top:14px"><div style="display:flex;align-items:center;gap:14px"><img src="${LOGO_URL}" alt="" style="width:52px;height:52px;border-radius:14px"><div><b style="font-size:17px">PCleaner</b><div class="muted small"><span>Version</span> <span class="notr">${APP_VERSION}</span> · <span>Kostenlos & Open Source</span></div></div></div>
+  <div class="card" style="margin-top:14px"><div style="display:flex;align-items:center;gap:14px"><img src="${LOGO_URL}" alt="" style="width:52px;height:52px;border-radius:14px"><div><b style="font-size:17px">PCleaner</b><div class="muted small"><span>Version</span> <span class="notr">${APP_VERSION}</span> · <span>Kostenlos & werbefrei</span></div></div></div>
     <div class="set"><div class="txt"><b>Fehler gefunden oder eine Idee?</b><span>Schreib es uns – jeder Vorschlag hilft, die App besser zu machen.</span></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm" href="${REPO_URL}/issues/new/choose" target="_blank" rel="noopener">💡 <span>Vorschlag oder Fehler melden</span></a><a class="btn sm ghost" href="mailto:${FEEDBACK_MAIL}?subject=PCleaner%20Feedback">✉️ <span class="notr">${FEEDBACK_MAIL}</span></a></div></div>
-    <div class="set"><div class="txt"><b>Quelltext & Downloads</b><span>Alles ist offen auf GitHub – neue Versionen gibt es dort.</span></div><a class="btn sm ghost" href="${REPO_URL}" target="_blank" rel="noopener">GitHub ↗</a></div>
+    <div class="set"><div class="txt"><b>Downloads & Updates</b><span>Neue Versionen gibt es auf GitHub.</span></div><a class="btn sm ghost" href="${REPO_URL}" target="_blank" rel="noopener">GitHub ↗</a></div>
   </div>
   <div class="note info">Deine Einstellungen und der Verlauf liegen nur auf deinem PC (Ordner %LOCALAPPDATA%\\PCleaner).</div>`;
 };
@@ -1616,12 +1616,12 @@ async function runMove(path, drive) {
 // Jede Zeile: [Deutsch, Englisch, Russisch, Spanisch, Französisch]. {0}, {1} … sind Platzhalter.
 const I18N_ROWS = [
 ["Version","Version","Версия","Versión","Version"],
-["Kostenlos & Open Source","Free & open source","Бесплатно и с открытым кодом","Gratis y de código abierto","Gratuit & open source"],
+["Kostenlos & werbefrei","Free & no ads","Бесплатно и без рекламы","Gratis y sin anuncios","Gratuit & sans pub"],
 ["Fehler gefunden oder eine Idee?","Found a bug or have an idea?","Нашёл ошибку или есть идея?","¿Encontraste un error o tienes una idea?","Un bug ou une idée ?"],
 ["Schreib es uns – jeder Vorschlag hilft, die App besser zu machen.","Tell us – every suggestion helps make the app better.","Напиши нам – каждое предложение делает приложение лучше.","Cuéntanoslo: cada sugerencia ayuda a mejorar la app.","Dis-le-nous – chaque suggestion aide à améliorer l’appli."],
 ["Vorschlag oder Fehler melden","Suggest an idea or report a bug","Предложить идею или сообщить об ошибке","Sugerir una idea o informar de un error","Proposer une idée ou signaler un bug"],
-["Quelltext & Downloads","Source code & downloads","Исходный код и загрузки","Código fuente y descargas","Code source & téléchargements"],
-["Alles ist offen auf GitHub – neue Versionen gibt es dort.","Everything is open on GitHub – new versions are released there.","Всё открыто на GitHub – новые версии выходят там.","Todo está abierto en GitHub: allí salen las nuevas versiones.","Tout est ouvert sur GitHub – les nouvelles versions y sont publiées."],
+["Downloads & Updates","Downloads & updates","Загрузки и обновления","Descargas y actualizaciones","Téléchargements & mises à jour"],
+["Neue Versionen gibt es auf GitHub.","New versions are released on GitHub.","Новые версии выходят на GitHub.","Las nuevas versiones salen en GitHub.","Les nouvelles versions sont publiées sur GitHub."],
 ["Aufräumen","Clean up","Уборка","Limpiar","Nettoyer"],
 ["Dateien & System","Files & system","Файлы и система","Archivos y sistema","Fichiers & système"],
 ["App","App","Приложение","App","Appli"],

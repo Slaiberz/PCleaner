@@ -1,21 +1,37 @@
-MIT License
+PCleaner License
 
-Copyright (c) 2026 Slaiberz
+Copyright (c) 2026 Slaiberz. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+PCleaner is free to download and use. The source code is published so that
+anyone can check what the app does on their PC. It is NOT open source.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+You MAY:
+  - download PCleaner from this repository and use it for free on your own
+    computers, at home or at work
+  - read the source code to understand or check how the app works
+  - report bugs, suggest ideas and send pull requests to this repository
+
+You may NOT, without written permission from the copyright holder:
+  - copy, reuse or publish the source code or the app, in whole or in part,
+    anywhere else (other websites, repositories, app stores, download sites)
+  - publish or share modified versions of PCleaner or of its code
+  - sell PCleaner, its code or anything based on it, or include it in another
+    product or service
+  - use the name "PCleaner", its logo or its design for another product
+  - remove or change this license or the copyright notice
+
+Forking this repository on GitHub is only allowed to prepare a pull request
+for this repository.
+
+Contributions: by sending a pull request, you agree that your contribution may
+be used, changed and distributed as part of PCleaner under this license or any
+later license chosen by the copyright holder.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+For permission requests: pcleaner.app@gmail.com

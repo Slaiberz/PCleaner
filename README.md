@@ -1,110 +1,69 @@
 <p align="center">
-  <img src="docs/banner.jpg" alt="PCleaner – see what fills up your PC and clean it up in minutes" width="100%">
-</p>
-
-<p align="center">
-  <a href="https://github.com/Slaiberz/PCleaner/releases/latest"><img src="https://img.shields.io/github/v/release/Slaiberz/PCleaner?label=download&color=b02a58" alt="Download"></a>
-  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4" alt="Windows 10 and 11">
-  <img src="https://img.shields.io/badge/price-free-2ea44f" alt="Free">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="MIT license"></a>
+  <img src="docs/banner.jpg" alt="PCleaner" width="100%">
 </p>
 
 # PCleaner
 
-**Your PC is full and you don't know why?** PCleaner shows you exactly what is eating your storage – games, programs, junk, duplicates, things you haven't touched in years – and lets you clean it up in a few clicks.
+A free Windows app that shows you what's filling up your PC and helps you clean it up.
 
-- 🔍 **Full overview** – one scan, and you see where every gigabyte goes
-- 🧠 **Knows what your PC needs** – Windows files, programs, games and save files are protected and never offered for deletion
-- ✅ **You decide** – nothing is deleted without you ticking it and confirming it. Out of the box, nothing runs on its own
-- ♻️ **Undo** – deleted files go to the Recycle Bin, and the history lets you bring them back with one click
-- 🌍 **5 languages** – English, Deutsch, Русский, Español, Français
-- 🪶 **Tiny** – a single ~0.5 MB exe, no installer, no ads, no tracking
+My PC was almost full and I had no idea why. The tools I found either looked like they were made in 2005 or tried to sell me a "PC booster" after the first scan. So I built my own: one scan, a clear picture of where the space went, and nothing gets deleted unless you tick it yourself.
 
-## Download
-
-1. Go to [**Releases**](https://github.com/Slaiberz/PCleaner/releases/latest) and download **`PCleaner.exe`**.
-2. Double-click it. That's it – no installation needed.
-
-> **Windows shows "Windows protected your PC"?** That happens with every new app that isn't signed with a paid certificate. Click **More info → Run anyway**. The full source code is right here, so you can check exactly what the app does – or build it yourself (see below).
-
-**Requirements:** Windows 10 or 11 (64-bit). Everything else is already built into Windows.
-
-## Screenshots
+**[Download the latest version](https://github.com/Slaiberz/PCleaner/releases/latest)** – it's a single `PCleaner.exe`, no installer. Windows 10 or 11.
 
 <p align="center">
   <img src="docs/overview-light.jpg" alt="Overview" width="49%">
-  <img src="docs/overview-dark.jpg" alt="Overview in dark mode" width="49%">
+  <img src="docs/overview-dark.jpg" alt="Overview, dark mode" width="49%">
 </p>
+
+## What it does
+
+**Shows where your space goes.** Games, programs, your own files, app data and Windows itself, split up so you can see what's actually worth looking at.
+
+**Finds your games.** Steam, Epic, Xbox, EA, Ubisoft, Riot, Battle.net, GOG and others, with the date you last played. You can uninstall them through their launcher or move them to another drive.
+
+**Programs.** Everything that's installed, with size and when you last used it. You can select a few and uninstall them one after another. Drivers and runtimes are marked so you don't remove something important by accident.
+
+**Junk.** Temp files, browser cache, shader cache, crash dumps, Windows Update leftovers, and folders that uninstalled games and apps left behind.
+
+**Big, old and duplicate files.** Your largest files, files you haven't opened in years, exact duplicates and near-identical photos.
+
+**Cleanup plan.** If you don't want to go through everything, the app suggests what can go, split into "safe" and "check first". You decide what stays in the plan.
+
+Also: startup apps, drive health, and a history where you can restore anything that went to the Recycle Bin.
+
 <p align="center">
   <img src="docs/cleanup-plan.jpg" alt="Cleanup plan" width="49%">
-  <img src="docs/games-dark.jpg" alt="Games from all launchers" width="49%">
+  <img src="docs/games-dark.jpg" alt="Games" width="49%">
 </p>
+
+## Is it safe?
+
+That was the main thing I cared about.
+
+- Nothing is deleted without you choosing it and confirming it. Automatic cleaning exists, but it's off unless you turn it on.
+- Files go to the Recycle Bin by default, and you can restore them from the history page.
+- Files that Windows, your programs or your games need are detected and never shown as deletable.
+- The app works completely offline. It doesn't send anything anywhere – no account, no tracking, no ads.
+
+The source code is in this repository, so you can check all of this yourself.
+
+## "Windows protected your PC"
+
+You'll probably see this the first time you start it. Windows shows it for new apps that aren't signed with a paid certificate. Click **More info → Run anyway**.
+
+## Languages
+
+English, German, Russian, Spanish and French. You pick one on the first start and can change it later in the settings. Light and dark mode are in there too.
+
 <p align="center">
-  <img src="docs/programs.jpg" alt="Uninstall several programs at once" width="49%">
+  <img src="docs/programs.jpg" alt="Programs" width="49%">
   <img src="docs/settings.jpg" alt="Settings" width="49%">
 </p>
 
-## Features
+## Feedback
 
-| | |
-|---|---|
-| **Cleanup plan** | Recommends what can go – sorted into "safe" and "check first" – and runs it step by step after you confirm. |
-| **Games** | Finds games from Steam, Epic, Xbox, EA, Ubisoft, Riot, Battle.net, GOG & more, shows when you last played, uninstalls via the launcher or moves a game to another drive. |
-| **Programs** | All installed programs with size and last use. Select several and uninstall them one after another. Drivers & runtimes are marked as "needed". |
-| **Junk & cache** | Temp files, browser cache, shader cache, crash dumps, Windows Update leftovers and more. |
-| **Leftovers** | Folders of games and apps that were uninstalled but left files behind. |
-| **Large & old files** | Your biggest files and the ones you haven't opened in months or years. |
-| **Duplicates & similar images** | Identical files (compared by content) and near-identical photos/screenshots. |
-| **Folders** | Click through your drives and see which folder takes how much space. |
-| **Startup apps** | Turn programs that start with Windows on or off. |
-| **Drives** | Health and temperature of your SSDs/HDDs. |
-| **History** | Everything the app cleaned up – with one-click restore from the Recycle Bin. |
-| **Optional automation** | Reminder or automatic cleanup of safe junk, and a warning when a drive gets full. Off by default. |
-
-## Privacy
-
-PCleaner runs **completely offline** on your PC. It does not collect, send or upload anything. The interface runs in a small window that only listens on your own computer (`localhost`) and is protected with a random key on every start. Your settings and history stay in `%LOCALAPPDATA%\PCleaner`.
-
-## Feedback & ideas
-
-Found a bug or have an idea? 💡
-
-- [**Open an issue**](https://github.com/Slaiberz/PCleaner/issues/new/choose) – the best way, everyone can see and discuss it
-- or write an email to **pcleaner.app@gmail.com**
-
-You can also find both links in the app under **Settings → About PCleaner**.
-
-## Build it yourself
-
-You don't need Visual Studio or any download – the C# compiler is part of Windows.
-
-1. Download this repository (green **Code** button → **Download ZIP**) and unzip it.
-2. Double-click **`build.cmd`**.
-3. `PCleaner.exe` appears in the same folder.
-
-For development you can also run **`run-dev.cmd`** – it starts the app straight from the source files without building an exe.
-
-### How it works
-
-| File | What it is |
-|---|---|
-| `app/Engine.cs` | The engine: scanning, game/program detection, deleting with safety rules, history, settings and a tiny local web server |
-| `app/index.html` | The whole interface (HTML/CSS/JavaScript, including all translations) |
-| `app/Program.cs` | Start of the exe: opens the window, admin restart, optional automation |
-| `app/ImageTools.cs` | Thumbnails and the "similar images" comparison |
-| `app/build.ps1` | Build script (uses `csc.exe` from .NET Framework 4.x) |
-| `app/start.ps1` | Runs the app from source via PowerShell (development) |
-
-The engine is written in C# 5 so it compiles with the compiler that ships with every Windows 10/11 PC.
-
-## Contributing
-
-Pull requests are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. The most important rule: **nothing may ever be deleted without the user choosing it.**
+If something doesn't work or you have an idea, [open an issue](https://github.com/Slaiberz/PCleaner/issues/new/choose) or email me at **pcleaner.app@gmail.com**. German is fine too.
 
 ## License
 
-[MIT](LICENSE) – free to use, change and share.
-
----
-
-<p align="center">Made with ❤️ in Germany</p>
+PCleaner is free to use, and the code is public so you can see what it does. It is **not** open source: please don't copy, re-upload, modify and publish, or sell it. Details in the [LICENSE](LICENSE).
