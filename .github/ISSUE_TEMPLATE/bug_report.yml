@@ -1,0 +1,33 @@
+name: 🐞 Bug report
+description: Something doesn't work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting! English or German is fine. / Deutsch geht auch.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you click, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows version
+      options: [Windows 11, Windows 10, Other]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: PCleaner version
+      description: Shown in Settings → About PCleaner
+      placeholder: "1.0.0"
+  - type: textarea
+    id: log
+    attributes:
+      label: Error log (optional)
+      description: Paste the content of %LOCALAPPDATA%\PCleaner\PCleaner-Fehler.log if it exists.
+      render: text

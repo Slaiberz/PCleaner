@@ -1,0 +1,40 @@
+# Builds PCleaner.exe on every push. When a version tag like v1.0.0 is pushed,
+# the exe is attached to a new GitHub release automatically.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build PCleaner.exe
+        shell: powershell
+        run: |
+          & .\app\build.ps1 -CI
+          if ($LASTEXITCODE -ne 0) { Get-Content .\EXE-Bauen-Protokoll.txt; exit 1 }
+          Get-Content .\EXE-Bauen-Protokoll.txt
+          Get-Item .\PCleaner.exe | Format-List Name, Length
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: PCleaner
+          path: PCleaner.exe
+
+      - name: Create release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: PCleaner.exe
+          body_path: docs/RELEASE_NOTES.md

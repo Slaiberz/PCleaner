@@ -1,0 +1,16 @@
+name: 💡 Idea / feature request
+description: Suggest something that would make PCleaner better
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What should PCleaner do? Why would it help you?
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Screenshots, examples from other apps …

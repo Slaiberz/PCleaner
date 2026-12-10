@@ -1,0 +1,13 @@
+# Build output
+PCleaner.exe
+EXE-Bauen-Protokoll.txt
+PCleaner-Fehler.log
+PCleaner-Adresse.txt
+*.pdb
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
