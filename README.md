@@ -62,7 +62,7 @@ English, German, Russian, Spanish and French. You pick one on the first start an
 
 ## Feedback
 
-If something doesn't work or you have an idea, [open an issue](https://github.com/Slaiberz/PCleaner/issues/new/choose) or email me at **pcleaner.app@gmail.com**. German is fine too.
+If something doesn't work or you have an idea, [open an issue](https://github.com/Slaiberz/PCleaner/issues/new/choose) or email me at **pcleaner.exe@gmail.com**. German is fine too.
 
 ## License
 

@@ -17,4 +17,4 @@
 - Recycle Bin by default + history with one-click restore
 - 5 languages, light & dark mode
 
-Found a bug or have an idea? [Open an issue](https://github.com/Slaiberz/PCleaner/issues/new/choose) or write to pcleaner.app@gmail.com
+Found a bug or have an idea? [Open an issue](https://github.com/Slaiberz/PCleaner/issues/new/choose) or write to pcleaner.exe@gmail.com
