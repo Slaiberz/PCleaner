@@ -2255,6 +2255,129 @@ namespace PCleaner
             return 0;
         }
 
+
+        // ---------------------------------------------------------- Live-Stand: nach Loeschen/Deinstallieren sofort aktuell
+
+        public static volatile int DataVersion = 0;   // zaehlt hoch, sobald sich die Daten geaendert haben
+
+        static bool UnderAny(string path, List<string> roots)
+        {
+            foreach (string r in roots)
+                if (path.Equals(r, StringComparison.OrdinalIgnoreCase) ||
+                    (path.Length > r.Length && path.StartsWith(r, StringComparison.OrdinalIgnoreCase) && path[r.Length] == '\\')) return true;
+            return false;
+        }
+
+        // Nach dem Loeschen: alle Listen bereinigen und neu auswerten (muss unter Lock laufen)
+        static void AfterChange(List<string> changed)
+        {
+            Predicate<FileRec> gone = delegate (FileRec f)
+            {
+                string fp = f.FullPath();
+                return UnderAny(fp, changed) && !File.Exists(fp);
+            };
+            Images.RemoveAll(gone);
+            if (DupGroups != null)
+            {
+                foreach (var g in DupGroups) g.RemoveAll(gone);
+                DupGroups.RemoveAll(delegate (List<FileRec> g) { return g.Count < 2; });
+            }
+            if (SimGroups != null)
+            {
+                foreach (var g in SimGroups) g.RemoveAll(gone);
+                SimGroups.RemoveAll(delegate (List<FileRec> g) { return g.Count < 2; });
+            }
+            FinishGamesAndPrograms();
+            BuildUsage();
+            Analyze();
+            DataVersion++;
+        }
+
+        // Programme und Spiele neu einlesen (z. B. nach einer Deinstallation) – ohne neuen Scan
+        public static object RefreshInstalled()
+        {
+            if (Roots.Count == 0 || State == "scanning" || State == "analyzing") return D("ok", false);
+            try
+            {
+                var usage = LoadUsage();
+                var libs = new List<string>();
+                var appIds = new StrSet(false);
+                var programs = DetectPrograms(usage);
+                var games = DetectGames(usage, programs, libs, appIds);
+                int removed = 0;
+                lock (Lock)
+                {
+                    var now = new StrSet();
+                    foreach (ProgItem p in programs) now.Add(p.Id);
+                    foreach (Game g in games) now.Add(g.Id);
+                    var changed = new List<string>();
+                    foreach (ProgItem p in Programs) if (!now.Contains(p.Id)) { removed++; if (GoodInstallPath(p.Path)) changed.Add(Norm(p.Path)); }
+                    foreach (Game g in Games) if (!now.Contains(g.Id)) { removed++; if (g.Path.Length > 3) changed.Add(Norm(g.Path)); }
+                    foreach (string c in changed) UpdateTree(c, false);
+                    Usage = usage; SteamLibs = libs; SteamAppIds = appIds; Programs = programs; Games = games;
+                    if (changed.Count > 0) { AfterChange(changed); }
+                    else if (removed > 0) { FinishGamesAndPrograms(); Analyze(); DataVersion++; }
+                }
+                return D("ok", true, "removed", removed);
+            }
+            catch (Exception ex) { return D("ok", false, "error", ex.Message); }
+        }
+
+        // Zaehlt die Eintraege, an denen man Installationen erkennt – aendert sich die Zahl, wurde etwas (de)installiert
+        static int InstallFingerprint()
+        {
+            int n = 0;
+            string[] keys = { @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall", @"SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall" };
+            foreach (string k in keys)
+            {
+                try { using (RegistryKey r = Registry.LocalMachine.OpenSubKey(k)) if (r != null) n += r.SubKeyCount; } catch { }
+                try { using (RegistryKey r = Registry.CurrentUser.OpenSubKey(k)) if (r != null) n += r.SubKeyCount * 1000; } catch { }
+            }
+            try { foreach (string lib in SteamLibs) n += Directory.GetFiles(Path.Combine(lib, "steamapps"), "appmanifest_*.acf").Length * 100000; } catch { }
+            return n;
+        }
+
+        static volatile bool Watching = false;
+        // Nach dem Start einer Deinstallation 20 Minuten lang im Hintergrund schauen, ob sie fertig ist
+        public static void WatchInstalls()
+        {
+            if (Watching) return;
+            Watching = true;
+            var t = new Thread(delegate ()
+            {
+                try
+                {
+                    int last = InstallFingerprint();
+                    for (int i = 0; i < 240; i++)
+                    {
+                        Thread.Sleep(5000);
+                        int now = InstallFingerprint();
+                        if (now != last) { last = now; Thread.Sleep(2000); RefreshInstalled(); }
+                    }
+                }
+                catch { }
+                Watching = false;
+            });
+            t.IsBackground = true; t.Start();
+        }
+
+        // Ganz leichter Status fuer die Oberflaeche (alle paar Sekunden)
+        public static object Live()
+        {
+            var drives = new List<object>();
+            foreach (DriveInfo d in DriveInfo.GetDrives())
+            {
+                try
+                {
+                    if (d.DriveType != DriveType.Fixed || !d.IsReady) continue;
+                    drives.Add(D("name", d.Name, "free", d.AvailableFreeSpace, "total", d.TotalSize));
+                }
+                catch { }
+            }
+            long rb = 0; try { rb = Native.RecycleBinSize(); } catch { }
+            return D("version", DataVersion, "drives", drives, "recycleBin", rb, "busy", DelState == "running" || State == "scanning" || State == "analyzing");
+        }
+
         // ---------------------------------------------------------- Loeschen (mit Schutz)
 
         public static string ProtectReason(string path)
@@ -2333,6 +2456,7 @@ namespace PCleaner
                 foreach (DriveInfo d in DriveInfo.GetDrives()) try { if (d.IsReady) freeBefore[d.Name] = d.TotalFreeSpace; } catch { }
                 var record = new List<KeyValuePair<string, long>>();
                 long recSum = 0;
+                var changedPaths = new List<string>();
 
                 foreach (var it in list)
                 {
@@ -2369,6 +2493,7 @@ namespace PCleaner
                         foreach (string tgt in targets) DeleteTree(tgt);
                     }
                     lock (Lock) { UpdateTree(p, it.Value); }
+                    changedPaths.Add(p);
                     DelDone++;
                 }
 
@@ -2385,7 +2510,7 @@ namespace PCleaner
                 DelFreed = freed;
                 if (string.IsNullOrEmpty(label)) label = record.Count == 1 ? Path.GetFileName(record[0].Key) : record.Count + " Einträge";
                 AddHistory(recycle ? "recycle" : "permanent", label, recycle ? recSum : freed, record, recycle);
-                lock (Lock) { FinishGamesAndPrograms(); Analyze(); }
+                lock (Lock) { AfterChange(changedPaths); }
                 DelCurrent = "";
                 DelState = "done";
             }
@@ -2481,6 +2606,7 @@ namespace PCleaner
 
         public static object Uninstall(string kind, string id)
         {
+            WatchInstalls();
             try
             {
                 lock (Lock)
@@ -3746,6 +3872,8 @@ $c = @(Get-CimInstance Win32_ShadowCopy).Count
                         Ok(ctx, Engine.StartDelete(list, (mode as string) != "permanent", label as string)); return;
                     }
                 case "/api/delete/status": Ok(ctx, Engine.DeleteStatus()); return;
+                case "/api/live": Ok(ctx, Engine.Live()); return;
+                case "/api/refresh-installed": Ok(ctx, Engine.RefreshInstalled()); return;
                 case "/api/uninstall":
                     {
                         object kind, id;

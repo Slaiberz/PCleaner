@@ -547,16 +547,148 @@ html,body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Dis
 .side .bottom .themebtn{grid-column:1 / -1}
 .side .bottom .btn{justify-content:center;padding:8px 6px;font-size:12.5px;gap:6px;white-space:nowrap}
 .side .bottom .btn svg{width:15px;height:15px}
+
+/* Live-Anzeige freier Speicher (Seitenleiste) */
+.livefree{position:relative;padding:10px 12px;border-radius:14px;background:var(--chip,rgba(255,255,255,.35));cursor:pointer;margin-bottom:2px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.livefree:empty{display:none}
+.side .bottom .livefree{grid-column:1 / -1}
+.lf-top{white-space:nowrap}
+.livefree:hover{transform:translateY(-1px)}
+.lf-top{display:flex;align-items:baseline;gap:6px;font-size:12.5px}
+.lf-top b{font-size:16px;letter-spacing:-.03em;margin-left:auto}
+.lf-bar{height:6px;border-radius:9px;background:rgba(127,127,127,.22);margin-top:7px;overflow:hidden}
+.lf-bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 60%,#ff9ec0));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.livefree.flash{animation:lfFlash 1.4s ease}
+@keyframes lfFlash{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 70%,transparent)}100%{box-shadow:0 0 0 16px transparent}}
+.lf-pop{position:absolute;right:10px;top:-8px;font-size:12px;font-weight:800;color:#fff;background:var(--green);padding:3px 9px;border-radius:99px;animation:lfPop 2.6s cubic-bezier(.2,.8,.2,1) forwards;pointer-events:none}
+@keyframes lfPop{0%{opacity:0;transform:translateY(8px) scale(.8)}15%{opacity:1;transform:translateY(0) scale(1.05)}80%{opacity:1;transform:translateY(-10px)}100%{opacity:0;transform:translateY(-22px)}}
+.freenow{display:inline-flex;gap:8px;align-items:baseline;margin:6px 0 4px;padding:8px 16px;border-radius:99px;background:color-mix(in srgb,var(--green) 14%,transparent)}
+.freenow b{font-size:22px;color:var(--green);letter-spacing:-.03em}
+.done-burst{font-size:52px;animation:burst .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes burst{from{transform:scale(.3) rotate(-20deg);opacity:0}}
+
+/* ================= Schritt-für-Schritt-Assistent ================= */
+.wsteps{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 10px}
+.wsteps::-webkit-scrollbar{display:none}
+.wdot{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;cursor:pointer;color:var(--muted);font:inherit;padding:4px 2px;min-width:64px}
+.wdot .e{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font-size:18px;background:var(--chip,rgba(255,255,255,.4));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4);transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .3s,box-shadow .3s;filter:grayscale(.6);opacity:.75}
+.wdot .l{font-size:11px;font-weight:600;white-space:nowrap;letter-spacing:-.01em}
+.wdot .c{position:absolute;top:0;right:8px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--accent);color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center}
+.wdot.done .e{filter:none;opacity:1}
+.wdot.cur .e{filter:none;opacity:1;transform:scale(1.14);background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 55%,#fff),var(--accent));box-shadow:0 8px 22px -8px var(--accent),inset 0 1px 0 rgba(255,255,255,.5)}
+.wdot.cur .l{color:var(--text)}
+.wline{flex:1;min-width:10px;height:2px;border-radius:2px;background:var(--line);margin-bottom:18px}
+.wprog{height:4px;border-radius:9px;background:rgba(127,127,127,.18);overflow:hidden;margin:0 0 16px}
+.wprog i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#ff9ec0);border-radius:9px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.wcard{padding:22px 22px 18px}
+.whead{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.whead h1{font-size:28px;font-weight:700;letter-spacing:-.035em;margin:0}
+.whead p{margin:4px 0 0;font-size:14px}
+.wemo{width:58px;height:58px;flex:none;border-radius:18px;display:grid;place-items:center;font-size:30px;
+  background:linear-gradient(160deg,rgba(255,255,255,.7),rgba(255,255,255,.2));box-shadow:0 10px 26px -12px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.8);animation:burst .6s cubic-bezier(.3,1.6,.5,1)}
+.wemo.sm{width:34px;height:34px;font-size:18px;border-radius:11px;animation:none}
+:root:not([data-theme=light]) .wemo{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04));box-shadow:0 10px 26px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.2)}
+.wstat{margin-left:auto;text-align:right;display:flex;flex-direction:column}
+.wstat b{font-size:24px;letter-spacing:-.03em}
+.wlist{display:flex;flex-direction:column;gap:6px}
+.wrow{border-radius:14px;cursor:pointer;border:1px solid transparent;transition:background .2s,border-color .2s,transform .2s}
+.wrow:hover{background:var(--hover,rgba(255,255,255,.3))}
+.wrow.on{background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.wrow.locked{cursor:default;opacity:.55}
+.wthumb{width:46px;height:46px;object-fit:cover;border-radius:10px;flex:none;box-shadow:0 4px 12px -6px rgba(0,0,0,.4)}
+.wfoot{position:sticky;bottom:12px;z-index:5;display:flex;align-items:center;gap:10px;margin-top:16px;padding:12px 14px;border-radius:20px;
+  background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(30px) saturate(190%);-webkit-backdrop-filter:blur(30px) saturate(190%);
+  box-shadow:0 20px 50px -20px rgba(0,0,0,.45),inset 0 1px 0 var(--edge,rgba(255,255,255,.6)),0 0 0 1px var(--line);animation:barIn .5s cubic-bezier(.3,1.4,.5,1)}
+.wsum{margin:0 auto;text-align:center}
+.wsum b{font-size:20px;letter-spacing:-.03em}
+.wbig{text-align:center;padding:6px 0 4px}
+.wbig .num{font-size:72px;font-weight:700;letter-spacing:-.055em;line-height:1;background:linear-gradient(160deg,var(--text),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wbig small{font-size:26px;margin-left:8px;letter-spacing:-.02em}
+.wgroup{padding:14px 16px}
+.wgh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.wsi{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:4px 2px;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.wsi span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn.wgo{padding:12px 22px;font-size:15px;box-shadow:0 12px 30px -12px var(--accent)}
+.grid.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+
+/* ================= Glas 3.0 – richtig klares "Liquid Glass" ================= */
+/* Bunterer Raum dahinter, damit man das Glas wirklich sieht */
+#scene .room{filter:blur(30px) saturate(150%)}
+#scene .room .orb1{left:30%;top:52%;width:34%;height:40%;background:#ff7a59;opacity:.55;animation:drift3 26s ease-in-out infinite alternate-reverse}
+#scene .room .orb2{left:62%;top:-6%;width:30%;height:36%;background:#a46bff;opacity:.45;animation:drift1 30s ease-in-out infinite alternate}
+#scene .room .orb3{left:-8%;top:20%;width:26%;height:34%;background:#ff4f9a;opacity:.5;animation:drift2 34s ease-in-out infinite alternate}
+#scene .room .bar1,#scene .room .bar2{border-radius:6px;background:#3a2219;opacity:.55}
+#scene .room .bar1{left:54%;top:4%;width:2.2%;height:62%}
+#scene .room .bar2{left:80%;top:4%;width:2.2%;height:62%}
+:root:not([data-theme=light]) #scene .room .orb1{background:#c2306a;opacity:.55}
+:root:not([data-theme=light]) #scene .room .orb2{background:#5b2bd6;opacity:.45}
+:root:not([data-theme=light]) #scene .room .orb3{background:#ff4f9a;opacity:.35}
+:root:not([data-theme=light]) #scene .room .bar1,:root:not([data-theme=light]) #scene .room .bar2{background:#000;opacity:.6}
+
+/* Klareres Glas */
+:root[data-theme=light]:not([data-style=flat]){
+  --panel:rgba(255,255,255,.14); --side:rgba(255,255,255,.26); --card:rgba(255,255,255,.2); --hover:rgba(255,255,255,.34);
+  --chip:rgba(255,255,255,.34); --line:rgba(255,255,255,.5); --edge:rgba(255,255,255,.95); --blur:22px; --shadow:rgba(60,20,30,.28)}
+:root:not([data-theme=light]):not([data-style=flat]){
+  --panel:rgba(22,10,16,.22); --side:rgba(16,6,12,.3); --card:rgba(255,255,255,.055); --hover:rgba(255,255,255,.09);
+  --chip:rgba(255,255,255,.08); --line:rgba(255,255,255,.12); --edge:rgba(255,255,255,.28); --blur:22px}
+:root:not([data-style=flat]) .side,:root:not([data-style=flat]) .main,:root:not([data-style=flat]) .card,:root:not([data-style=flat]) .dlg,:root:not([data-style=flat]) .wfoot,:root:not([data-style=flat]) .planbar{
+  backdrop-filter:blur(var(--blur)) saturate(210%) brightness(1.06);-webkit-backdrop-filter:blur(var(--blur)) saturate(210%) brightness(1.06)}
+
+/* Lichtkante: heller Rand oben links, leiser Rand unten rechts – wie bei echtem Glas */
+:root:not([data-style=flat]) :is(.card:not(.hero),.side,.dlg,.livefree,.wdot .e){position:relative}
+:root:not([data-style=flat]) :is(.card:not(.hero),.side,.dlg,.wfoot)::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;z-index:2;
+  background:linear-gradient(140deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.35) 18%,rgba(255,255,255,.04) 45%,rgba(255,255,255,.04) 62%,rgba(255,255,255,.45) 86%,rgba(255,255,255,.8) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+:root:not([data-theme=light]):not([data-style=flat]) :is(.card:not(.hero),.side,.dlg,.wfoot)::before{
+  background:linear-gradient(140deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,.12) 20%,rgba(255,255,255,.02) 50%,rgba(255,255,255,.1) 85%,rgba(255,255,255,.3) 100%)}
+
+/* Glasdicke: Innenleuchten + Prisma-Rand (leicht bunt wie Lichtbrechung) */
+:root:not([data-style=flat]) .card:not(.hero){
+  box-shadow:0 24px 50px -26px var(--shadow),0 2px 6px -3px rgba(0,0,0,.08),
+    inset 0 1px 1px rgba(255,255,255,.75),inset 14px 14px 30px -22px rgba(255,255,255,.7),inset -12px -14px 30px -24px rgba(255,255,255,.35),
+    inset 1.5px 0 0 rgba(255,110,170,.16),inset -1.5px 0 0 rgba(90,200,255,.16)}
+:root:not([data-theme=light]):not([data-style=flat]) .card:not(.hero){
+  box-shadow:0 24px 60px -26px rgba(0,0,0,.7),inset 0 1px 1px rgba(255,255,255,.18),inset 14px 14px 30px -22px rgba(255,255,255,.12),
+    inset 1.5px 0 0 rgba(255,110,170,.14),inset -1.5px 0 0 rgba(90,200,255,.14)}
+:root:not([data-style=flat]) .side{box-shadow:0 40px 90px -40px var(--shadow),inset 0 1px 1px rgba(255,255,255,.7),inset 18px 0 40px -30px rgba(255,255,255,.55)}
+:root:not([data-style=flat]) .main{box-shadow:0 40px 90px -40px var(--shadow),inset 0 1px 1px rgba(255,255,255,.75),inset 0 0 0 1px rgba(255,255,255,.28),inset 30px 30px 80px -60px rgba(255,255,255,.55)}
+
+/* Glanzstreifen, der langsam über die Glasflächen wandert */
+:root:not([data-style=flat]):not([data-motion=off]) .card.stat::after,:root:not([data-style=flat]):not([data-motion=off]) .wcard::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 45%,rgba(255,255,255,.06) 52%,transparent 60%);
+  background-size:250% 100%;background-position:130% 0;animation:glint 9s ease-in-out infinite}
+.card.stat:nth-child(2)::after{animation-delay:1.2s}.card.stat:nth-child(3)::after{animation-delay:2.4s}.card.stat:nth-child(4)::after{animation-delay:3.6s}
+@keyframes glint{0%,55%{background-position:130% 0}85%,100%{background-position:-60% 0}}
+
+/* Liquid Glass: Hintergrund wird an kleinen Glasflächen leicht verzerrt wie durch eine Linse */
+:root:not([data-style=flat]) :is(.navpill,.wfoot,.livefree,.btn:not(.primary):not(.danger),.chip,.selall .btn,.themebtn,.wdot .e){
+  backdrop-filter:url(#liquid) blur(10px) saturate(200%) brightness(1.08);-webkit-backdrop-filter:blur(10px) saturate(200%) brightness(1.08)}
+:root:not([data-style=flat]) .navpill{background:rgba(255,255,255,.55)!important;box-shadow:0 8px 20px -10px rgba(0,0,0,.35),inset 0 1px 1px #fff,inset 0 -1px 1px rgba(0,0,0,.06),inset 6px 6px 14px -10px #fff!important}
+:root:not([data-theme=light]):not([data-style=flat]) .navpill{background:rgba(255,255,255,.12)!important;box-shadow:0 8px 20px -10px rgba(0,0,0,.6),inset 0 1px 1px rgba(255,255,255,.35)!important}
+:root:not([data-style=flat]) .btn:not(.primary):not(.danger){background:rgba(255,255,255,.28);box-shadow:inset 0 1px 1px rgba(255,255,255,.85),inset 0 -1px 1px rgba(0,0,0,.05),0 4px 12px -8px rgba(0,0,0,.3)}
+:root:not([data-theme=light]):not([data-style=flat]) .btn:not(.primary):not(.danger){background:rgba(255,255,255,.07);box-shadow:inset 0 1px 1px rgba(255,255,255,.2),0 4px 12px -8px rgba(0,0,0,.5)}
+:root:not([data-style=flat]) .btn.primary{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 80%,#fff),var(--accent) 55%,color-mix(in srgb,var(--accent) 80%,#000));
+  box-shadow:0 10px 24px -10px var(--accent),inset 0 1px 1px rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,0,0,.18)}
+:root:not([data-style=flat]) .chk.on{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--accent) 50%,#fff),var(--accent) 70%);box-shadow:0 4px 12px -4px var(--accent),inset 0 1px 1px rgba(255,255,255,.6)}
+:root:not([data-style=flat]) .livefree{background:rgba(255,255,255,.26)}
+:root:not([data-theme=light]):not([data-style=flat]) .livefree{background:rgba(255,255,255,.06)}
 </style>
 </head>
 <body>
-<div id="scene" aria-hidden="true"><div class="room"><i class="win"></i><i class="lamp"></i><i class="wine"></i><i class="shelf"></i><i class="shelf2"></i><i class="plant"></i></div><div class="wall"></div><div class="tint"></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liquid" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="11" result="n"/><feGaussianBlur in="n" stdDeviation="2.5" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div id="scene" aria-hidden="true"><div class="room"><i class="win"></i><i class="lamp"></i><i class="wine"></i><i class="orb1"></i><i class="orb2"></i><i class="orb3"></i><i class="bar1"></i><i class="bar2"></i><i class="shelf"></i><i class="shelf2"></i><i class="plant"></i></div><div class="wall"></div><div class="tint"></div></div>
 <div id="splash"><div class="sp"><svg width="78" height="78" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lsbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f07a9e"/><stop offset=".55" stop-color="#b02a58"/><stop offset="1" stop-color="#4e0c26"/></linearGradient><linearGradient id="lsgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="lssh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#2a0612" flood-opacity=".28"/></filter></defs><rect width="512" height="512" rx="116" fill="url(#lsbg)"/><rect width="512" height="512" rx="116" fill="url(#lsgl)"/><circle cx="262" cy="262" r="142" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="54"/><g filter="url(#lssh)"><path d="M403.5 274.4 A142 142 0 1 1 274.4 120.5" fill="none" stroke="#fff" stroke-width="54" stroke-linecap="round"/><path d="M371 107 Q371 171 435 171 Q371 171 371 235 Q371 171 307 171 Q371 171 371 107Z" fill="#fff"/><path d="M433 97 Q433 113 449 113 Q433 113 433 129 Q433 113 417 113 Q433 113 433 97Z" fill="#fff" opacity=".85"/></g></svg><b>PCleaner</b></div></div>
 <div class="app hidden">
   <aside class="side">
     <div class="brand"><svg width="34" height="34" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lbbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f07a9e"/><stop offset=".55" stop-color="#b02a58"/><stop offset="1" stop-color="#4e0c26"/></linearGradient><linearGradient id="lbgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="lbsh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#2a0612" flood-opacity=".28"/></filter></defs><rect width="512" height="512" rx="116" fill="url(#lbbg)"/><rect width="512" height="512" rx="116" fill="url(#lbgl)"/><circle cx="262" cy="262" r="142" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="54"/><g filter="url(#lbsh)"><path d="M403.5 274.4 A142 142 0 1 1 274.4 120.5" fill="none" stroke="#fff" stroke-width="54" stroke-linecap="round"/><path d="M371 107 Q371 171 435 171 Q371 171 371 235 Q371 171 307 171 Q371 171 371 107Z" fill="#fff"/><path d="M433 97 Q433 113 449 113 Q433 113 433 129 Q433 113 417 113 Q433 113 433 97Z" fill="#fff" opacity=".85"/></g></svg><span>PC<span style="color:var(--accent)">leaner</span></span></div>
     <nav class="nav" id="nav"></nav>
     <div class="bottom">
+      <div class="livefree" id="livefree" data-act="go" data-arg="disks"></div>
       <div class="themebtn" id="themebtn"></div>
       <button class="btn" data-act="rescan"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Neu scannen</button>
       <button class="btn" data-act="quit"><svg class="i" viewBox="0 0 24 24"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg>Beenden</button>
@@ -587,6 +719,7 @@ const SAFETY = [
 
 const IC = {
   overview: '<rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/>',
+  steps: '<path d="M4 18h5v-5h5V8h5V4"/><circle cx="4" cy="18" r="1.2"/>',
   suggest: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17l.7 1.8 1.8.7-1.8.7L19 22l-.7-1.8-1.8-.7 1.8-.7z"/>',
   games: '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".8"/><circle cx="18" cy="13.5" r=".8"/>',
   programs: '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',
@@ -614,6 +747,7 @@ const icon = (n, st) => `<svg class="i" viewBox="0 0 24 24"${st ? ` style="${st}
 
 const PAGES = [
   { id: "overview", name: "Übersicht", icon: "overview" },
+  { id: "wizard", name: "Schritt für Schritt", icon: "steps" },
   { id: "suggest", name: "Aufräum-Plan", icon: "suggest" },
   { sep: true, label: "Aufräumen" },
   { id: "games", name: "Spiele", icon: "games" },
@@ -634,7 +768,7 @@ const PAGES = [
 ];
 
 // Farbige Symbol-Kacheln wie in den Apple-Einstellungen
-const TILE = { overview: ["#ff5c8a", "#d6245a"], suggest: ["#c77dff", "#8a3ffc"], games: ["#4cd964", "#1fa83f"], programs: ["#4aa3ff", "#0a64e0"],
+const TILE = { overview: ["#ff5c8a", "#d6245a"], wizard: ["#ff8a4c", "#e8481c"], suggest: ["#c77dff", "#8a3ffc"], games: ["#4cd964", "#1fa83f"], programs: ["#4aa3ff", "#0a64e0"],
   junk: ["#ffb340", "#f27a00"], leftovers: ["#a5a5ad", "#6e6e76"], big: ["#ff6b5e", "#e0281b"], old: ["#7d7bff", "#4b48d6"], dupes: ["#5ad1ff", "#1595d6"],
   folders: ["#ffd84a", "#f0a800"], similar: ["#ff7eb6", "#e0357d"], autostart: ["#ff9f4a", "#e85d0c"], disks: ["#8e8e96", "#55555d"],
   history: ["#4fd1c5", "#119a8f"], settings: ["#9a9aa2", "#5f5f67"] };
@@ -1004,7 +1138,8 @@ VIEWS.overview = async () => {
         <div class="kpi"><div><b class="num" style="color:var(--green)">${fmt(o.safeTotal)}</b><span>davon sicher – ohne Nachdenken</span></div>
         <div><b class="num">${fmt(o.suggestTotal - o.safeTotal)}</b><span>zum Prüfen & Entscheiden</span></div></div>
         <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
-          <button class="btn primary" data-act="go" data-arg="suggest">${icon("suggest")}Aufräum-Plan ansehen</button>
+          <button class="btn primary" data-act="wizopen">${icon("steps")}Schritt für Schritt aufräumen</button>
+          <button class="btn" data-act="go" data-arg="suggest">${icon("suggest")}Aufräum-Plan</button>
           ${o.dupWasted < 0 ? `<button class="btn" data-act="go" data-arg="dupes">${icon("dupes")}Doppelte Dateien suchen</button>` : ""}
         </div>
       </div>
@@ -1194,7 +1329,7 @@ async function planExecute(steps, mode) {
   const un = steps.some(st => st.type === "uninstall" && st.state === "ok");
   drawRun(steps, errs ? "Plan fertig – mit kleinen Problemen" : "Plan fertig! 🎉", `
     <div style="text-align:center;margin-top:14px"><div style="font-size:34px;font-weight:800;color:var(--green)" class="num">${fmt(freed)}</div><div class="muted">sofort freigemacht${mode === "recycle" ? " (der Rest liegt im Papierkorb)" : ""}</div></div>
-    ${un ? `<div class="note info">Du hast Spiele/Programme deinstalliert. Klick danach auf „Neu scannen“, damit die Zahlen stimmen.</div>` : ""}
+    ${un ? `<div class="note info">Sobald die Deinstallationen fertig sind, aktualisiert sich die App von selbst – kein neuer Scan nötig.</div>` : ""}
     <div class="acts" style="justify-content:center"><button class="btn primary" data-act="close">Super</button></div>`);
   plan = null; planMode = null;
   invalidate();
@@ -1617,6 +1752,39 @@ async function runMove(path, drive) {
 // Die App ist auf Deutsch geschrieben. Für andere Sprachen werden die Texte beim Anzeigen ersetzt.
 // Jede Zeile: [Deutsch, Englisch, Russisch, Spanisch, Französisch]. {0}, {1} … sind Platzhalter.
 const I18N_ROWS = [
+["Schritt für Schritt", "Step by step", "Шаг за шагом", "Paso a paso", "Étape par étape"],
+["Schritt für Schritt aufräumen", "Clean up step by step", "Очистка шаг за шагом", "Limpiar paso a paso", "Nettoyer étape par étape"],
+["Übersicht", "Overview", "Обзор", "Resumen", "Aperçu"],
+["Deine Übersicht", "Your overview", "Твой обзор", "Tu resumen", "Ton aperçu"],
+["Jetzt aufräumen", "Clean up now", "Очистить сейчас", "Limpiar ahora", "Nettoyer maintenant"],
+["Weiter →", "Next →", "Далее →", "Siguiente →", "Suivant →"],
+["Zurück", "Back", "Назад", "Atrás", "Retour"],
+["Jetzt suchen", "Search now", "Искать сейчас", "Buscar ahora", "Rechercher"],
+["Einträge", "Entries", "Записи", "Entradas", "Entrées"],
+["Ändern", "Change", "Изменить", "Cambiar", "Modifier"],
+["Nichts ausgewählt", "Nothing selected", "Ничего не выбрано", "Nada seleccionado", "Rien de sélectionné"],
+["Zum ersten Schritt", "Go to first step", "К первому шагу", "Ir al primer paso", "Aller à la première étape"],
+["Wohin mit den Dateien?", "Where should the files go?", "Куда девать файлы?", "¿Adónde van los archivos?", "Où mettre les fichiers ?"],
+["Hier gibt es nichts aufzuräumen.", "Nothing to clean up here.", "Здесь нечего очищать.", "Aquí no hay nada que limpiar.", "Rien à nettoyer ici."],
+["Geh zurück und wähl aus, was weg soll.", "Go back and pick what should go.", "Вернись и выбери, что удалить.", "Vuelve y elige qué quitar.", "Reviens et choisis ce qui doit partir."],
+["Dafür schaut sich die App deine Dateien kurz an. Das ändert nichts.", "The app takes a quick look at your files for this. Nothing is changed.", "Для этого приложение быстро просмотрит файлы. Ничего не меняется.", "La app revisa tus archivos rápidamente. No se cambia nada.", "L’app jette un œil rapide à tes fichiers. Rien n’est modifié."],
+["Das hast du ausgewählt. Noch ist nichts passiert – erst mit dem Knopf unten geht es los.", "This is what you selected. Nothing has happened yet – it only starts with the button below.", "Вот что ты выбрал. Пока ничего не произошло – всё начнётся только по кнопке внизу.", "Esto es lo que elegiste. Aún no ha pasado nada: empieza con el botón de abajo.", "Voici ta sélection. Rien ne s’est encore passé – tout commence avec le bouton ci-dessous."],
+["Dateien ab 100 MB, die du seit über einem Jahr nicht geöffnet hast.", "Files over 100 MB you haven't opened in over a year.", "Файлы от 100 МБ, которые ты не открывал больше года.", "Archivos de más de 100 MB que no abres desde hace más de un año.", "Fichiers de plus de 100 Mo non ouverts depuis plus d’un an."],
+["Dateien, die mehrmals auf deinem PC liegen. Von jeder bleibt mindestens eine Kopie.", "Files that exist several times on your PC. At least one copy of each is kept.", "Файлы, которые лежат на ПК несколько раз. Одна копия всегда остаётся.", "Archivos repetidos en tu PC. Siempre se conserva al menos una copia.", "Fichiers présents plusieurs fois sur ton PC. Au moins une copie est gardée."],
+["Deine größten Dateien – zum Beispiel alte Videos, Downloads oder Installer.", "Your biggest files – like old videos, downloads or installers.", "Твои самые большие файлы – например старые видео, загрузки или установщики.", "Tus archivos más grandes: vídeos viejos, descargas o instaladores.", "Tes plus gros fichiers – vieilles vidéos, téléchargements ou installateurs."],
+["Du kannst schon weiter zum nächsten Schritt – die Suche läuft im Hintergrund weiter.", "You can already go to the next step – the search keeps running in the background.", "Можно уже перейти дальше – поиск продолжится в фоне.", "Ya puedes pasar al siguiente paso: la búsqueda sigue en segundo plano.", "Tu peux déjà passer à l’étape suivante – la recherche continue en arrière-plan."],
+["Fotos und Screenshots, die fast gleich aussehen. Das größte Bild jeder Gruppe bleibt immer.", "Photos and screenshots that look almost the same. The biggest image of each group is always kept.", "Фото и скриншоты, которые почти одинаковы. Самое большое фото группы всегда остаётся.", "Fotos y capturas casi iguales. Siempre se conserva la imagen más grande de cada grupo.", "Photos et captures presque identiques. La plus grande image de chaque groupe est toujours gardée."],
+["Ordner von Spielen und Programmen, die schon gelöscht sind.", "Folders of games and programs that are already removed.", "Папки игр и программ, которые уже удалены.", "Carpetas de juegos y programas ya eliminados.", "Dossiers de jeux et programmes déjà supprimés."],
+["Programme, die du nicht mehr brauchst. Treiber und Programme, die Windows braucht, kann man hier nicht auswählen.", "Programs you no longer need. Drivers and programs Windows needs can't be selected here.", "Программы, которые больше не нужны. Драйверы и нужные Windows программы выбрать нельзя.", "Programas que ya no necesitas. Los controladores y programas que Windows necesita no se pueden elegir.", "Programmes dont tu n’as plus besoin. Les pilotes et programmes requis par Windows ne sont pas sélectionnables."],
+["Spiele/Programme werden nacheinander deinstalliert. Bei jedem öffnet sich das Deinstallationsprogramm – mach es dort fertig und klick dann auf „Weiter“.", "Games/programs are uninstalled one after another. Each opens its uninstaller – finish there, then click “Continue”.", "Игры/программы удаляются по очереди. У каждой откроется деинсталлятор – заверши там и нажми «Далее».", "Los juegos/programas se desinstalan uno tras otro. Se abre su desinstalador: termina allí y pulsa «Continuar».", "Jeux/programmes désinstallés l’un après l’autre. Chaque désinstalleur s’ouvre – termine-le puis clique sur « Continuer »."],
+["Temporärer Kram, den Programme liegen lassen. Die sicheren Sachen sind schon ausgewählt.", "Temporary junk that programs leave behind. The safe stuff is already selected.", "Временный мусор от программ. Безопасное уже выбрано.", "Basura temporal que dejan los programas. Lo seguro ya está seleccionado.", "Fichiers temporaires laissés par les programmes. Le sûr est déjà sélectionné."],
+["Welche Spiele spielst du nicht mehr? Ausgewählte Spiele werden am Ende über ihren Launcher deinstalliert.", "Which games don't you play anymore? Selected games are uninstalled through their launcher at the end.", "В какие игры ты больше не играешь? Выбранные игры в конце удалятся через их лаунчер.", "¿A qué juegos ya no juegas? Los elegidos se desinstalan al final con su launcher.", "À quels jeux ne joues-tu plus ? Ceux choisis seront désinstallés via leur launcher à la fin."],
+["frei","free","свободно","libre","libre"],
+["Der Platz wird erst frei, wenn der Papierkorb geleert ist.","The space is only freed once the Recycle Bin is emptied.","Место освободится только после очистки корзины.","El espacio solo se libera al vaciar la papelera.","L’espace n’est libéré qu’une fois la corbeille vidée."],
+["Papierkorb jetzt leeren","Empty Recycle Bin now","Очистить корзину сейчас","Vaciar la papelera ahora","Vider la corbeille maintenant"],
+["Papierkorb wird geleert …","Emptying Recycle Bin …","Очистка корзины …","Vaciando la papelera …","Vidage de la corbeille …"],
+["Sobald sie fertig ist, aktualisiert sich die App von selbst.","Once it's done, the app updates by itself.","Когда всё закончится, приложение обновится само.","Cuando termine, la app se actualizará sola.","Une fois terminé, l’appli se met à jour toute seule."],
+["Sobald die Deinstallationen fertig sind, aktualisiert sich die App von selbst – kein neuer Scan nötig.","Once the uninstalls are done, the app updates by itself – no new scan needed.","Когда удаления закончатся, приложение обновится само – новое сканирование не нужно.","Cuando terminen las desinstalaciones, la app se actualizará sola: no hace falta un nuevo escaneo.","Une fois les désinstallations terminées, l’appli se met à jour toute seule – pas besoin de nouveau scan."],
 ["PCleaner unterstützen","Support PCleaner","Поддержать PCleaner","Apoyar PCleaner","Soutenir PCleaner"],
 ["Die App bleibt kostenlos und ohne Werbung. Wenn sie dir geholfen hat, kannst du mir einen Kaffee spendieren – ganz freiwillig.","The app stays free and without ads. If it helped you, you can buy me a coffee – completely optional.","Приложение остаётся бесплатным и без рекламы. Если оно тебе помогло, можешь угостить меня кофе – по желанию.","La app sigue siendo gratis y sin anuncios. Si te ha ayudado, puedes invitarme a un café, totalmente opcional.","L’appli reste gratuite et sans pub. Si elle t’a aidé, tu peux m’offrir un café – sans obligation."],
 ["Unterstützen","Support","Поддержать","Apoyar","Soutenir"],
@@ -2335,6 +2503,206 @@ async function scanLoop() {
 function dialog(html) { $("#dlg").innerHTML = html; $("#ov").classList.add("show"); }
 function closeDialog() { $("#ov").classList.remove("show"); }
 
+
+// ---------------------------------------------------------------- Schritt-für-Schritt-Assistent
+const WIZ_STEPS = [
+  { id: "games", emoji: "🎮", title: "Spiele", desc: "Welche Spiele spielst du nicht mehr? Ausgewählte Spiele werden am Ende über ihren Launcher deinstalliert." },
+  { id: "programs", emoji: "🧩", title: "Programme", desc: "Programme, die du nicht mehr brauchst. Treiber und Programme, die Windows braucht, kann man hier nicht auswählen." },
+  { id: "junk", emoji: "🧹", title: "Müll & Cache", desc: "Temporärer Kram, den Programme liegen lassen. Die sicheren Sachen sind schon ausgewählt." },
+  { id: "leftovers", emoji: "👻", title: "Reste", desc: "Ordner von Spielen und Programmen, die schon gelöscht sind." },
+  { id: "dupes", emoji: "📑", title: "Doppelte Dateien", desc: "Dateien, die mehrmals auf deinem PC liegen. Von jeder bleibt mindestens eine Kopie." },
+  { id: "similar", emoji: "🖼️", title: "Ähnliche Bilder", desc: "Fotos und Screenshots, die fast gleich aussehen. Das größte Bild jeder Gruppe bleibt immer." },
+  { id: "big", emoji: "📦", title: "Große Dateien", desc: "Deine größten Dateien – zum Beispiel alte Videos, Downloads oder Installer." },
+  { id: "old", emoji: "🕰️", title: "Lange nicht benutzt", desc: "Dateien ab 100 MB, die du seit über einem Jahr nicht geöffnet hast." }
+];
+let wiz = null;
+function wizReset() { wiz = { i: 0, sel: new Map(), seen: new Set(), items: [], mode: null, opened: true }; }
+
+// Holt die Einträge für einen Schritt: {key, label, sub, size, kind, payload, locked, pre}
+async function wizItems(id) {
+  if (id === "games") {
+    const all = await get("games", "/api/games");
+    return all.slice().sort((a, b) => b.size - a.size).map(g => ({ key: "g:" + g.id, label: g.name, icon: appIcon(g.name), size: g.size,
+      sub: `${esc(g.platform)} · <span>${g.lastPlayed ? "gespielt " + ago(g.lastPlayed) : "zuletzt gespielt: ?"}</span>`, kind: "uninstall", payload: { kind: "game", id: g.id } }));
+  }
+  if (id === "programs") {
+    const all = await get("programs", "/api/programs");
+    return all.filter(p => p.size > 0).sort((a, b) => b.size - a.size).map(p => ({ key: "p:" + p.id, label: p.name, icon: appIcon(p.name), size: p.size,
+      sub: `${esc(p.publisher || "Unbekannter Hersteller")} · ${p.lastUsed ? "benutzt " + ago(p.lastUsed) : "benutzt: ?"}`,
+      locked: !p.canUninstall || p.important, lockWhy: p.important ? "wird gebraucht" : "", kind: "uninstall", payload: { kind: "program", id: p.id } }));
+  }
+  if (id === "junk") {
+    const all = await get("junk", "/api/junk");
+    return all.filter(j => j.size > 0 && !j.tool).map(j => ({ key: "j:" + j.id, label: j.title, size: j.size, sub: esc(j.desc),
+      badge: SAFETY[j.safety], locked: !!j.needsAdmin, lockWhy: j.needsAdmin ? "braucht Admin" : "", pre: j.safety === 0 && !j.needsAdmin,
+      kind: "delete", payload: j.paths.map(x => ({ path: x.path, contents: !!x.contents })) }));
+  }
+  if (id === "leftovers") {
+    const all = await get("leftovers", "/api/leftovers");
+    return all.map(l => ({ key: "l:" + l.path, label: l.title, size: l.size, sub: esc(l.reason), badge: SAFETY[l.safety], kind: "delete", payload: [{ path: l.path, contents: false }] }));
+  }
+  if (id === "dupes" || id === "similar") {
+    const r = await api(id === "dupes" ? "/api/dupes" : "/api/similar");
+    if (r.state !== "done") return { search: r };
+    const out = [];
+    for (const g of r.groups) {
+      let files = g.files.slice();
+      if (id === "dupes") files.sort((a, b) => (a.write || 0) - (b.write || 0)); // älteste behalten
+      files.slice(1).forEach(f => out.push({ key: "f:" + f.path, label: f.name, size: f.size, thumb: id === "similar" ? f.path : null,
+        sub: `${id === "dupes" ? "Kopie von " : "ähnlich wie "}<span class="notr">${esc(files[0].name)}</span> · ${esc(parentDir(f.path))}`, kind: "delete", payload: [{ path: f.path, contents: false }] }));
+    }
+    return out;
+  }
+  if (id === "big") {
+    const all = await get("big", "/api/bigfiles");
+    return all.filter(f => !f.hint && !f.need).slice(0, 60).map(f => ({ key: "f:" + f.path, label: f.name, size: f.size,
+      sub: `${f.lastUse ? "benutzt " + ago(f.lastUse) : ""} · ${esc(parentDir(f.path))}`, kind: "delete", payload: [{ path: f.path, contents: false }] }));
+  }
+  if (id === "old") {
+    const r = await get("wizold", "/api/old?months=12&minMb=100");
+    return (r.files || []).filter(f => !f.hint && !f.need).slice(0, 80).map(f => ({ key: "f:" + f.path, label: f.name, size: f.size,
+      sub: `${f.lastUse ? "zuletzt " + ago(f.lastUse) : ""} · ${esc(parentDir(f.path))}`, kind: "delete", payload: [{ path: f.path, contents: false }] }));
+  }
+  return [];
+}
+
+function wizTotals() {
+  let n = 0, size = 0;
+  for (const it of wiz.sel.values()) { n++; size += it.size || 0; }
+  return { n, size };
+}
+function wizStepper() {
+  const dots = WIZ_STEPS.map((st, k) => {
+    const cnt = [...wiz.sel.values()].filter(x => x.step === st.id).length;
+    const cls = k === wiz.i ? "cur" : k < wiz.i ? "done" : "";
+    return `<button class="wdot ${cls}" data-act="wizgo" data-arg="${k}" title="${esc(st.title)}"><span class="e">${st.emoji}</span><span class="l">${st.title}</span>${cnt ? `<span class="c num">${cnt}</span>` : ""}</button>`;
+  }).join(`<span class="wline"></span>`);
+  const fin = wiz.i >= WIZ_STEPS.length ? "cur" : "";
+  return `<div class="wsteps">${dots}<span class="wline"></span><button class="wdot ${fin}" data-act="wizgo" data-arg="${WIZ_STEPS.length}"><span class="e">✅</span><span class="l">Übersicht</span></button></div>
+    <div class="wprog"><i style="width:${Math.min(100, wiz.i / WIZ_STEPS.length * 100)}%"></i></div>`;
+}
+function wizFooter(left, right) {
+  const t = wizTotals();
+  return `<div class="wfoot">${left}<div class="wsum"><b class="num">${fmt(t.size)}</b><span class="muted"> · ${t.n} <span>ausgewählt</span></span></div>${right}</div>`;
+}
+
+VIEWS.wizard = async () => {
+  if (!wiz) wizReset();
+  if (wiz.i >= WIZ_STEPS.length) return wizSummary();
+  const st = WIZ_STEPS[wiz.i];
+  const res = await wizItems(st.id);
+  // Suche (doppelte / ähnliche) noch nicht gemacht
+  if (res && res.search) {
+    const r = res.search, running = r.state === "running";
+    if (running) setTimeout(() => { if (page === "wizard" && wiz && WIZ_STEPS[wiz.i] === st) { animateNext = false; render(); } }, 1200);
+    const pct = r.total ? Math.min(100, r.done / r.total * 100) : 3;
+    wiz.items = [];
+    return wizStepper() + `<div class="card wcard"><div class="whead"><span class="wemo">${st.emoji}</span><div><h1>${st.title}</h1><p class="muted">${st.desc}</p></div></div>
+      <div style="text-align:center;padding:24px 10px">${running
+        ? `<b class="num">${Math.round(pct)} %</b><div class="progress" style="max-width:420px;margin:10px auto"><i style="width:${pct}%"></i></div><p class="muted small">Du kannst schon weiter zum nächsten Schritt – die Suche läuft im Hintergrund weiter.</p>`
+        : `<p class="muted">Dafür schaut sich die App deine Dateien kurz an. Das ändert nichts.</p><button class="btn primary" data-act="wizsearch" data-arg="${st.id}">🔍 <span>Jetzt suchen</span></button>`}</div></div>` +
+      wizFooter(`<button class="btn ghost" data-act="wizback" ${wiz.i ? "" : "disabled"}>← <span>Zurück</span></button>`, `<button class="btn primary" data-act="wiznext">Weiter →</button>`);
+  }
+  const items = res;
+  wiz.items = items;
+  if (!wiz.seen.has(st.id)) { wiz.seen.add(st.id); items.forEach(it => { if (it.pre && !it.locked) wiz.sel.set(it.key, Object.assign({ step: st.id }, it)); }); }
+  const total = items.filter(it => !it.locked).reduce((a, it) => a + it.size, 0);
+  const rows = items.map((it, k) => {
+    const on = wiz.sel.has(it.key);
+    return `<div class="row wrow ${on ? "on" : ""} ${it.locked ? "locked" : ""}" ${it.locked ? "" : `data-act="wiztoggle" data-i="${k}"`}>
+      ${it.locked ? `<span class="chk off" title="${esc(it.lockWhy || "")}"></span>` : `<span class="chk ${on ? "on" : ""}"></span>`}
+      ${it.thumb ? `<img class="wthumb" loading="lazy" src="/api/thumb?t=${TOKEN}&p=${encodeURIComponent(it.thumb)}" alt="">` : (it.icon || "")}
+      <div class="main-col"><div class="t"><span class="notr">${esc(it.label)}</span>${it.badge ? ` <span class="pill ${it.badge.cls}">${it.badge.label}</span>` : ""}${it.locked && it.lockWhy ? ` <span class="pill s1">${esc(it.lockWhy)}</span>` : ""}</div><div class="p">${it.sub || ""}</div></div>
+      <div class="sz">${fmt(it.size)}</div></div>`;
+  }).join("");
+  const stepSel = [...wiz.sel.values()].filter(x => x.step === st.id);
+  return wizStepper() + `<div class="card wcard"><div class="whead"><span class="wemo">${st.emoji}</span><div><h1>${st.title}</h1><p class="muted">${st.desc}</p></div>
+      <div class="wstat"><b class="num">${fmt(stepSel.reduce((a, x) => a + x.size, 0))}</b><span class="muted small">${stepSel.length} / ${items.length}</span></div></div>
+    ${items.length ? `<div class="selall"><button class="btn sm" data-act="wizall">☑ <span>Alle auswählen</span> <span class="dim num">(${fmt(total)})</span></button><button class="btn sm ghost" data-act="wiznone">Auswahl aufheben</button></div>
+      <div class="list wlist">${rows}</div>` : `<div class="empty"><div class="e">✨</div>Hier gibt es nichts aufzuräumen.</div>`}</div>` +
+    wizFooter(`<button class="btn ghost" data-act="wizback" ${wiz.i ? "" : "disabled"}>← <span>Zurück</span></button>`,
+      `<button class="btn ghost" data-act="wizskip">Überspringen</button><button class="btn primary" data-act="wiznext">Weiter →</button>`);
+};
+
+function wizSummary() {
+  const t = wizTotals();
+  const groups = WIZ_STEPS.map(st => {
+    const its = [...wiz.sel.values()].filter(x => x.step === st.id);
+    if (!its.length) return "";
+    const sum = its.reduce((a, x) => a + x.size, 0);
+    const list = its.slice(0, 6).map(x => `<div class="wsi"><span class="notr">${esc(x.label)}</span><b class="num">${fmt(x.size)}</b></div>`).join("") + (its.length > 6 ? `<div class="wsi muted"><span>… und ${its.length - 6} weitere</span></div>` : "");
+    return `<div class="card wgroup"><div class="wgh"><span class="wemo sm">${st.emoji}</span><b>${st.title}</b><span class="muted small">${its.length} <span>ausgewählt</span></span><b class="num" style="margin-left:auto">${fmt(sum)}</b><button class="btn sm ghost" data-act="wizgo" data-arg="${WIZ_STEPS.indexOf(st)}">Ändern</button></div>${list}</div>`;
+  }).join("");
+  if (!t.n) return wizStepper() + `<div class="card wcard" style="text-align:center;padding:40px"><div style="font-size:44px">🤷</div><h1>Nichts ausgewählt</h1><p class="muted">Geh zurück und wähl aus, was weg soll.</p>
+    <button class="btn primary" data-act="wizgo" data-arg="0">Zum ersten Schritt</button></div>`;
+  const hasDel = [...wiz.sel.values()].some(x => x.kind === "delete");
+  const uninst = [...wiz.sel.values()].filter(x => x.kind === "uninstall").length;
+  const onlyJunk = [...wiz.sel.values()].every(x => x.kind !== "delete" || x.step === "junk");
+  if (!wiz.mode) wiz.mode = settings && (settings.deleteMode === "recycle" || settings.deleteMode === "permanent") ? settings.deleteMode : (onlyJunk ? "permanent" : "recycle");
+  return wizStepper() + `<div class="card wcard wfinal"><div class="whead"><span class="wemo">✅</span><div><h1>Deine Übersicht</h1><p class="muted">Das hast du ausgewählt. Noch ist nichts passiert – erst mit dem Knopf unten geht es los.</p></div></div>
+      <div class="wbig"><div class="num">${fmtParts(t.size)[0]}<small>${fmtParts(t.size)[1]}</small></div><span class="muted">${t.n} <span>Einträge</span></span></div></div>
+    <div class="grid g2">${groups}</div>
+    ${hasDel ? `<div class="card"><b>Wohin mit den Dateien?</b><div class="choice">
+      <label class="${wiz.mode === "recycle" ? "on" : ""}" data-act="wizmode" data-arg="recycle"><input type="radio" ${wiz.mode === "recycle" ? "checked" : ""}><div><b>In den Papierkorb</b><div class="small muted">Kannst du zurückholen. Der Platz ist aber erst frei, wenn du den Papierkorb leerst.</div></div></label>
+      <label class="${wiz.mode === "permanent" ? "on" : ""}" data-act="wizmode" data-arg="permanent"><input type="radio" ${wiz.mode === "permanent" ? "checked" : ""}><div><b>Endgültig löschen</b><div class="small muted">Platz ist sofort frei. Kann man nicht rückgängig machen.</div></div></label></div></div>` : ""}
+    ${uninst ? `<div class="note info" style="margin-top:14px">${uninst} <span>Spiele/Programme werden nacheinander deinstalliert. Bei jedem öffnet sich das Deinstallationsprogramm – mach es dort fertig und klick dann auf „Weiter“.</span></div>` : ""}<div style="height:6px"></div>` +
+    wizFooter(`<button class="btn ghost" data-act="wizback">← <span>Zurück</span></button>`,
+      `<button class="btn ${wiz.mode === "permanent" && hasDel ? "danger" : "primary"} wgo" data-act="wizrun">🚀 <span>Jetzt aufräumen</span></button>`);
+}
+
+async function wizRun() {
+  const steps = [];
+  for (const st of WIZ_STEPS) {
+    const its = [...wiz.sel.values()].filter(x => x.step === st.id && x.kind === "delete");
+    if (!its.length) continue;
+    const items = [], seen = new Set();
+    its.forEach(x => x.payload.forEach(p => { if (!seen.has(p.path)) { seen.add(p.path); items.push(p); } }));
+    steps.push({ type: "delete", items, label: `${st.title} (${its.length})`, size: its.reduce((a, x) => a + x.size, 0) });
+  }
+  for (const x of wiz.sel.values()) if (x.kind === "uninstall") steps.push({ type: "uninstall", kind: x.payload.kind, id: x.payload.id, label: x.label + " deinstallieren", size: x.size });
+  const mode = wiz.mode || "recycle";
+  wizReset(); wiz.opened = false;
+  await planExecute(steps, mode);
+}
+
+// ---------------------------------------------------------------- Live-Stand (läuft von selbst im Hintergrund)
+let liveVersion = null, liveFree = null, liveTimer = null;
+function renderLive(r) {
+  const el = $("#livefree"); if (!el || !r || !r.drives || !r.drives.length) return;
+  const sys = r.drives.find(d => /^C:/i.test(d.name)) || r.drives[0];
+  const used = sys.total ? (sys.total - sys.free) / sys.total : 0;
+  const prev = liveFree;
+  liveFree = sys.free;
+  el.innerHTML = `<div class="lf-top"><span class="notr">${esc(sys.name.replace("\\", ""))}</span><b class="num" id="lfNum">${fmt(sys.free)}</b><span class="muted">frei</span></div>
+    <div class="lf-bar"><i style="width:${(used * 100).toFixed(1)}%"></i></div>`;
+  if (prev != null && sys.free - prev > 50 * 1024 * 1024) {
+    const b = document.createElement("div"); b.className = "lf-pop"; b.textContent = "+" + fmt(sys.free - prev);
+    el.appendChild(b); setTimeout(() => b.remove(), 2600);
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+  }
+}
+async function liveTick() {
+  if (document.hidden) return;
+  try {
+    const r = await api("/api/live");
+    renderLive(r);
+    if (liveVersion === null) { liveVersion = r.version; return; }
+    if (r.version !== liveVersion && !r.busy) {
+      liveVersion = r.version;
+      // Daten haben sich geändert (gelöscht/deinstalliert) → still neu zeichnen, ohne Laden
+      if (!$("#ov").classList.contains("show") && !planRunning && status && status.hasData) {
+        invalidate();
+        await get("overview", "/api/overview");
+        renderNav();
+        animateNext = false;
+        await render();
+      } else invalidate();
+    }
+  } catch (e) { }
+}
+function startLive() { if (liveTimer) return; liveTick(); liveTimer = setInterval(liveTick, 4000); }
+document.addEventListener("visibilitychange", () => { if (!document.hidden) liveTick(); });
+
 function openDelete(entries) {
   const items = [], seen = new Set();
   let total = 0;
@@ -2376,11 +2744,15 @@ async function runDelete(items, mode, label) {
     await sleep(500);
   }
   const blocked = (r.blocked || []).length;
-  dialog(`<div style="text-align:center"><div style="font-size:50px">🎉</div><h2>${mode === "recycle" ? "In den Papierkorb verschoben" : fmt(s.freed) + " freigemacht!"}</h2>
-    <p class="muted">${mode === "recycle" ? "Leere den Papierkorb (unter „Müll & Cache“), damit der Platz wirklich frei wird." : ""}
+  const lv = await api("/api/live").catch(() => null);
+  renderLive(lv);
+  const sysd = lv && lv.drives && (lv.drives.find(d => /^C:/i.test(d.name)) || lv.drives[0]);
+  dialog(`<div style="text-align:center"><div class="done-burst">🎉</div><h2>${mode === "recycle" ? "In den Papierkorb verschoben" : fmt(s.freed) + " freigemacht!"}</h2>
+    ${sysd ? `<div class="freenow"><span class="notr">${esc(sysd.name.replace("\\", ""))}</span> <b class="num">${fmt(sysd.free)}</b> <span>frei</span></div>` : ""}
+    <p class="muted">${mode === "recycle" && lv && lv.recycleBin > 0 ? "Der Platz wird erst frei, wenn der Papierkorb geleert ist." : ""}
     ${s.skipped ? `<br>${s.skipped} Dateien wurden übersprungen, weil sie gerade benutzt werden oder geschützt sind.` : ""}
     ${blocked ? `<br>${blocked} Einträge waren geschützt und wurden nicht angefasst.` : ""}</p></div>
-    <div class="acts" style="justify-content:center"><button class="btn primary" data-act="close">Super</button></div>`);
+    <div class="acts" style="justify-content:center">${mode === "recycle" && lv && lv.recycleBin > 0 ? `<button class="btn ghost" data-act="emptybin">🗑️ <span>Papierkorb jetzt leeren</span> <span class="num">(${fmt(lv.recycleBin)})</span></button>` : ""}<button class="btn primary" data-act="close">Super</button></div>`);
   sel.clear();
   invalidate();
   await get("overview", "/api/overview");
@@ -2398,7 +2770,7 @@ function openUninstall(el) {
   $("#doUn").onclick = async () => {
     const r = await api("/api/uninstall", { kind, id });
     closeDialog();
-    if (r.ok) toast((r.hint ? esc(r.hint) : "Deinstallation gestartet.") + "<br><span class='dim small'>Danach „Neu scannen“, damit die Zahlen stimmen.</span>", 9000);
+    if (r.ok) toast((r.hint ? esc(r.hint) : "Deinstallation gestartet.") + "<br><span class='dim small'>Sobald sie fertig ist, aktualisiert sich die App von selbst.</span>", 9000);
     else toast("Ging leider nicht: " + esc(r.error));
   };
 }
@@ -2458,6 +2830,33 @@ document.addEventListener("click", async e => {
     case "folder": opts.folder = arg; sel.clear(); $("#main").scrollTop = 0; render(); break;
     case "openfolder": opts.folder = arg; go("folders"); break;
     case "dupstart": await api("/api/dupes/start", {}); render(); break;
+    case "wizopen": wizReset(); go("wizard"); break;
+    case "wizgo": wiz.i = Number(arg); render(); $("#main").scrollTop = 0; break;
+    case "wiznext": case "wizskip": wiz.i = Math.min(WIZ_STEPS.length, wiz.i + 1); render(); $("#main").scrollTop = 0; break;
+    case "wizback": wiz.i = Math.max(0, wiz.i - 1); render(); $("#main").scrollTop = 0; break;
+    case "wiztoggle": {
+      const it = wiz.items[Number(el.dataset.i)]; if (!it) break;
+      if (wiz.sel.has(it.key)) wiz.sel.delete(it.key); else wiz.sel.set(it.key, Object.assign({ step: WIZ_STEPS[wiz.i].id }, it));
+      el.classList.toggle("on", wiz.sel.has(it.key)); el.querySelector(".chk").classList.toggle("on", wiz.sel.has(it.key));
+      animateNext = false; render(); break;
+    }
+    case "wizall": wiz.items.forEach(it => { if (!it.locked) wiz.sel.set(it.key, Object.assign({ step: WIZ_STEPS[wiz.i].id }, it)); }); animateNext = false; render(); break;
+    case "wiznone": wiz.items.forEach(it => wiz.sel.delete(it.key)); animateNext = false; render(); break;
+    case "wizsearch": await api(arg === "dupes" ? "/api/dupes/start" : "/api/similar/start", {}); animateNext = false; render(); break;
+    case "wizmode": wiz.mode = arg; animateNext = false; render(); break;
+    case "wizrun": wizRun(); break;
+    case "emptybin": {
+      dialog(`<h2>Papierkorb leeren?</h2><p class="muted">Alles im Papierkorb wird endgültig gelöscht. Das kann man nicht rückgängig machen.</p>
+        <div class="acts"><button class="btn ghost" data-act="close">Abbrechen</button><button class="btn danger" id="binGo">Papierkorb leeren</button></div>`);
+      $("#binGo").onclick = async () => {
+        dialog(`<h2>Papierkorb wird geleert …</h2><div class="progress"><i style="width:60%"></i></div>`);
+        const r = await api("/api/tool", { id: "recycle" });
+        const lv = await api("/api/live").catch(() => null); renderLive(lv);
+        dialog(`<div style="text-align:center"><div class="done-burst">✨</div><h2>${r.ok ? fmt(Number(r.freed) || 0) + " freigemacht!" : "Ging leider nicht"}</h2>${r.ok ? "" : `<p class="muted">${esc(r.error || "")}</p>`}</div><div class="acts" style="justify-content:center"><button class="btn primary" data-act="close">Super</button></div>`);
+        invalidate(); await get("overview", "/api/overview"); renderNav(); animateNext = false; render();
+      };
+      break;
+    }
     case "elevate": {
       toast("Windows fragt gleich nach Admin-Rechten …", 6000);
       const r = await api("/api/elevate", {});
@@ -2566,6 +2965,7 @@ setInterval(() => { api("/api/ping").catch(() => {}); }, 30000);
     if (!settings.lang) await pickLanguage();
     else setLang(settings.lang);
     if (status.state === "scanning" || status.state === "analyzing") return scanLoop();
+    startLive();
     if (status.hasData) { renderNavHidden(false); await get("overview", "/api/overview"); renderNav(); await render(); return; }
     showWelcome();
   } catch (e) {
